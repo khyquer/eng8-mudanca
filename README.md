@@ -1,8 +1,11 @@
 **NOME DOS INTEGRANTES**
 
 FelipeB2Not - felipe augusto 
+
 Salahil - Julio Yushi
+
 NatanXT - Natan Derick
+
 SergioS0ares - Sergio Soares
 
 ## Descrição da Situação Atual (problema identificado)
