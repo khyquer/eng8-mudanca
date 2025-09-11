@@ -1,0 +1,113 @@
+/* =================================================================== *
+ * - Tokens (cores)
+ * - Base e layout
+ * - Card (.quadro)
+ * - Seletor de idioma
+ * - Acessibilidade (aria-live)
+ * =================================================================== */
+
+ /* ---------- Tokens ---------- */
+ :root{
+    --borda:#d0d7de;
+    --texto: #0b0f14;
+    --acao: #0a66c2;
+    --acao-hover: #084e96;
+    --muted: #6b7280;
+    /* Bandeiras color : */
+    --br-verde:   #0a9b3a;
+    --br-amarelo: #ffdf00;
+    --us-vermelho:#b22234;
+    --us-azul:    #3c3b6e;
+    /* Card da imagem */
+    --card-bg: #fff; 
+ }
+
+ /* ---------- Base ---------- */
+ body{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    text-align: center;
+    margin-top: 100px;
+    color: var(--texto);
+ }
+
+ /* ---------- Card central ---------- */
+ .quadro{
+    display: inline-block;
+    padding: 24px 28px;
+    border: 12px solid var(--borda);
+    border-radius: 24px;
+    min-width: 320px;
+    transition: border-color 200ms ease, border-image 200ms ease;
+ }
+
+ /* ---------- Seletor de idioma ---------- */
+ .seletor-container{
+    display: inline-block;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    border: 4px solid var(--borda);
+    border-radius: 1000px;
+    padding: 10px 12px;
+ }
+
+ .seletor-label{
+    font-weight: 650;
+ }
+
+ .seletor-idioma{
+    border: 2px solid var(--acao);
+    border-radius: 14px;
+    padding: 6px 10px;
+    cursor: pointer;
+    background: #fff;
+    font-weight: 600;
+ }
+
+ .seletor-idioma:hover{
+    border-color: var(--acao-hover);
+ }
+
+ .seletor-ajuda{
+    color: var(--muted);
+    display: none; /* Caso eu queria que a mensagem de ajuda apareça so tirar */
+ }
+
+ /* ---------- Área aria-live (invisível) ---------- */
+ .aria-live{
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+ }
+
+ /* Firula para ficar bonito */
+
+ /* 🇧🇷 Quando PT-BR: borda verde com um leve toque de amarelo no fim */
+html[lang="pt-BR"] .quadro{
+  /* Fallback simples, caso border-image não seja suportado */
+  border-color: var(--br-verde);
+  border-radius: 24px;
+
+  /* Gradiente sutil na borda (verde → amarelo no canto oposto) */
+  border-image: linear-gradient(
+    135deg,
+    var(--br-verde) 0%,
+    var(--br-verde) 60%,
+    var(--br-amarelo) 100%
+  ) 1;
+}
+
+/* 🇺🇸 Quando EN: borda vermelha com um leve toque de azul no fim */
+html[lang="en"] .quadro{
+  border-color: var(--us-vermelho);
+  border-radius: 24px;
+
+  border-image: linear-gradient(
+    135deg,
+    var(--us-vermelho) 0%,
+    var(--us-vermelho) 60%,
+    var(--us-azul) 100%
+  ) 1;
+}

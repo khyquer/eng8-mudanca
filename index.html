@@ -1,19 +1,50 @@
 <!DOCTYPE html>
+<!--
+  Proposta: fazer a coneção dos idiomas EN e PT-BR para poderem ser alterados
+  entre eles.
+  - Mantém lang="en" como padrão.
+  - Usa atributos data-i18n para mapear textos que vão ser alterados.
+  - O js externo (traduçãoService.js) aplica as traduções.
+
+  Em caso de dúvidas Olhar o README.md topico 9 **Ajuda**
+
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>My Web App</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: sans-serif;
-            text-align: center;
-            margin-top: 100px;
-        }
-    </style>
+
+    <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-    <h1>Welcome to EngCoders</h1>
-    <p>Site under maintenance, come back soon!</p>
+    <div class="quadro" role="region" aria-labelledby="cabecalho">
+        <!-- Cabeçalho com i18n -->
+         <h1 id="cabecalho" data-i18n="cabecalho"> Welcome to EngCoders </h1>
+         <p data-i18n="mensagem"> Site under maintenance, come back soon! </p>
+
+         <!-- 
+         Aqui fica o seletor de idioma (PT-BR - EN)
+         O JS lê o valor e aplica a tradução
+         -->
+         <div class="seletor-container">
+            <label for="seletor-idioma" class="seletor-label" data-i18n="rotuloSeletor">
+                Language:
+            </label>
+            <select id="seletor-idioma" class="seletor-idioma" aria-describedby="ajuda-seletor">
+                <option value="en"> EN — English </option>
+                <option value="pt-BR"> PT-BR — Português </option>
+            </select>
+            <small id="ajuda-seletor" class="seletor-ajuda" data-i18n="ajudaSeletor">
+                Choose your preferred language.
+            </small>
+         </div>
+    </div>
+
+    <!-- Area invisível para os leitores de tela aunciarem que mudou o idioma -->
+     <div id="anunciador" class="aria-live" aria-live="polite"></div>
+
+     <!-- Serviço respon´savel por i18n -->
+      <script src="./traducaoService.js" defer></script>
 </body>
 </html>
