@@ -1,3 +1,10 @@
+**NOME DOS INTEGRANTES**
+
+FelipeB2Not - felipe augusto 
+Salahil - Julio Yushi
+NatanXT - Natan Derick
+SergioS0ares - Sergio Soares
+
 ## Descrição da Situação Atual (problema identificado)
 
 O sistema atual apresenta:
@@ -41,3 +48,5 @@ Esses elementos não estão adequados ao público-alvo brasileiro e não seguem 
    - Se todos os membros participaram efetivamente
    - Se a mudança atendeu ao requisito solicitado
    - Se foi criado um Pull Request da branch main do fork para o repositório do professor
+
+
